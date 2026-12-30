@@ -27,12 +27,29 @@ Each development Environment will run into Docker containers and completely isol
 <br>
 
 ## Prerequisites
-Docker, Docker Compose and CURL need to be installed in your machine. `docker` and `docker-compose` commands should run without root user permission. Currently WP Docker is going to work in Linux and MacOS.
+On Linux and macOS, install Docker, Docker Compose and CURL. The `docker` and `docker-compose` commands should run without root permissions.
 
-<br>
-<br>
+## Windows
 
-## Installation
+Start Docker Desktop in Linux containers mode. Use PowerShell 5.1 or later and a recent Docker Compose plugin with support for [!override](https://docs.docker.com/reference/compose-file/merge/#replace-value). You can check the installed version with `docker compose version`.
+
+Clone this repository or extract its source ZIP. Keep `wp-docker.ps1` and `master_docker` together. Open PowerShell in the folder where you want to create your site and run the script by its full path.
+
+```powershell
+$wpDocker = 'C:\Tools\wp-docker\wp-docker.ps1'
+& $wpDocker
+```
+
+Enter a new lowercase domain prefix (for example, `my-site`), choose PHP and Node.js versions, then answer **y** to download WordPress. If you skip the download, put your own WordPress files in `my-site\wordpress`. The script prints localhost URLs for WordPress and phpMyAdmin. Windows setup leaves the hosts file unchanged.
+
+```powershell
+Set-Location .\my-site
+& $wpDocker --routes
+```
+
+Run `docker compose` from the generated folder so it also loads `docker-compose.override.yml`. The override binds ports to 127.0.0.1 and stores MySQL data in a Docker volume. If a port is already in use, change it in `.env` and retry `docker compose up -d --build`.
+
+## Installation on Linux and macOS
 * Download the `codesvault.zip` from [latest release](https://github.com/CodesVault/wp-docker/releases/tag/v1.1.0)
 * Make `codesvault/wp-docker` file executable. Run: `sudo chmod +x codesvault/wp-docker`
 * Add repo into your PATH.
@@ -42,7 +59,7 @@ Docker, Docker Compose and CURL need to be installed in your machine. `docker` a
 <br>
 <br>
 
-## Uses
+## Usage on Linux and macOS
 Just go to your desired folder and run
 ``` bash
 wp-docker
