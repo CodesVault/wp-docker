@@ -1,0 +1,16 @@
+# Keep the development services local and MySQL data on a Linux filesystem.
+services:
+  web:
+    ports: !override
+      - "127.0.0.1:${HTTP_PORT}:80"
+  mysql:
+    ports: !override
+      - "127.0.0.1:${MYSQL_PORT}:3306"
+    volumes:
+      - db:/var/lib/mysql
+  phpmyadmin:
+    ports: !override
+      - "127.0.0.1:${PHPMYADMIN_PORT}:80"
+
+volumes:
+  db:
